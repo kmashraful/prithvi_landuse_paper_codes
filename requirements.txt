@@ -1,0 +1,18 @@
+# Python 3.11. Versions used for the paper.
+numpy==2.3.0
+pandas==2.3.0
+scipy==1.15.2
+scikit-learn==1.7.0
+xgboost==3.2.0
+joblib==1.5.1
+matplotlib==3.10.3
+rasterio==1.4.3
+geopandas==1.1.0
+pyogrio==0.11.1
+shapely==2.1.2
+pyproj==3.7.2
+osmium==4.0.2
+# GDAL Python bindings (osgeo), used by 02 and 03; easiest to install from conda-forge
+GDAL==3.11.5
+# CUDA GPU: CuPy for 06_spectral_representations.py (pick the wheel that matches your CUDA version)
+cupy-cuda12x==13.6.0
