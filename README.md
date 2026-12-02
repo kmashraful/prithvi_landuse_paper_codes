@@ -108,13 +108,10 @@ Table 2 and Table S9 describe the design and the data and are not computed.
 ## Reproducibility
 
 - All random draws use fixed seeds (base seed 42).
-- `11_bootstrap.py`, `12_maps_transfer_label_scarcity.py` and `13_map_block_cv.py` stop with an error if
-  the scores or predictions they recompute differ from the experiment outputs.
+
 - Gradient-boosted trees run on the GPU. On other hardware or library versions, individual scores can
   differ in the last digits.
-- `09_experiment_b.py` also evaluates a split east and west of the Cascade crest (121.5° W). The paper
-  does not report it. It is kept because `11_bootstrap.py` draws its replicates in a fixed order that
-  includes this split, so removing it would change the reported intervals.
+
 
 ## License
 
