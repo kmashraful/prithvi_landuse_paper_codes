@@ -16,3 +16,8 @@ osmium==4.0.2
 GDAL==3.11.5
 # CUDA GPU: CuPy for 06_spectral_representations.py (pick the wheel that matches your CUDA version)
 cupy-cuda12x==13.6.0
+# CUDA GPU: PyTorch and the Prithvi-EO-2.0 code dependencies for 00_prithvi_embedding.py
+torch==2.14.1
+timm==1.0.30
+einops==0.8.2
+huggingface-hub==2.3.0
