@@ -22,6 +22,7 @@ OSM_TAG_CLASSES = os.path.join(DATA_DIR, "osm_tag_classes.csv")
 STUDY_AREA = os.path.join(DATA_DIR, "study_area_states.shp")
 EMBEDDING_INPUT = os.path.join(DATA_DIR, "prithvi_eo2_embedding_junjulaug_2024.tif")
 HLS_INPUT = os.path.join(DATA_DIR, "hls_junjulaug_2024_utm10.tif")
+HLS_SEASONAL_DIR = os.path.join(DATA_DIR, "HLS_2024")  # seasonal composite tiles from 00_hls_composites.js
 NATURAL_EARTH_ADMIN1 = os.path.join(DATA_DIR, "ne_10m_admin_1_states_provinces.zip")
 
 # ---- intermediate files

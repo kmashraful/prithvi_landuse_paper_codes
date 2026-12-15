@@ -32,10 +32,11 @@ Every script states its inputs and outputs at the top. Shared settings, includin
 
 Python 3.11 with the packages in `requirements.txt`.
 
-A CUDA GPU is needed for two things:
+A CUDA GPU is needed for three things:
 
 - the tasseled-cap features (CuPy);
-- gradient-boosted trees (XGBoost with `device="cuda"`).
+- gradient-boosted trees (XGBoost with `device="cuda"`);
+- the Prithvi-EO-2.0 embedding (`main/00_prithvi_embedding.py`, PyTorch).
 
 Set three directories through environment variables. Without them, the scripts use `data/`, `work/` and
 `results/` next to `main/`.
@@ -54,17 +55,20 @@ Set three directories through environment variables. Without them, the scripts u
 | `us-west-latest.osm.pbf` | Geofabrik US West extract of OpenStreetMap, downloaded June 2025. Later extracts give slightly different labels. |
 | `osm_tag_classes.csv` | Included. The 790 OSM tag values of the landuse, building and natural keys, each with its land-use class. "Unknown / To Review" marks the 67 values that were discarded. One discarded value that resembles a telephone number is masked. |
 | `study_area_states.shp` | Included. Outline of Oregon, Washington and Idaho, EPSG:4326. |
-| `prithvi_eo2_embedding_junjulaug_2024.tif` | Prithvi-EO-2.0 (300M) embedding, frozen, EPSG:4326, 1,024 bands. The model receives the three 2024 seasonal HLS composites as three frames. The raster holds the summer-frame (June to August) token of each 16 x 16-pixel patch. |
+| `HLS_2024/HLS_<season>_2024*.tif` | The three 2024 seasonal HLS L30 v2 median composites (March to May, June to August, September to November), as exported by `main/00_hls_composites.js` in the Google Earth Engine Code Editor: EPSG:4326 at a 30 m scale, bands B4, B3, B2, B5, B6, B7, clouds and shadows masked with Fmask. Used only to make the embedding raster. |
+| `prithvi_eo2_embedding_junjulaug_2024.tif` | Prithvi-EO-2.0 (300M) embedding, frozen, EPSG:4326, 1,024 bands, made with `main/00_prithvi_embedding.py`. The model receives the three 2024 seasonal HLS composites as three frames of each 224 x 224-pixel window, without temporal or location encoding. The raster holds the summer-frame (June to August) token of each 16 x 16-pixel patch. |
 | `hls_junjulaug_2024_utm10.tif` | HLS L30 v2 median composite, June to August 2024, made with `main/00_hls_composites.js` in the Google Earth Engine Code Editor. Clouds and shadows are masked with Fmask. The exported tiles were mosaicked and projected to UTM zone 10N at 23.2 m. Bands are in the order B4, B3, B2, B5, B6, B7. |
 | `ne_10m_admin_1_states_provinces.zip` | Natural Earth admin-1 units, 1:10m (Figure 1 only). |
 
-The two rasters are not included because of their size. The embedding raster is produced by a separate
-pipeline. `main/07_state_boundaries.py` downloads the US Census 2023 cartographic state boundaries
-(`cb_2023_us_state_500k`).
+The rasters are not included because of their size. `main/07_state_boundaries.py` downloads the US Census
+2023 cartographic state boundaries (`cb_2023_us_state_500k`).
 
 ## Running
 
 Run the scripts in this order. Steps 8 to 13 write the results that every table and figure reads.
+
+Step 0, `main/00_prithvi_embedding.py`, makes the embedding raster from the seasonal composites; skip it if you
+already have `prithvi_eo2_embedding_junjulaug_2024.tif`.
 
 | Step | Script | Output |
 |---|---|---|
